@@ -190,7 +190,7 @@ img {
   color: var(--color-accent);
 }
 
-.section-heading > p {
+.section-heading p {
   max-width: 520px;
 
   margin-top: 24px;
@@ -199,6 +199,42 @@ img {
 
   font-size: 16px;
   line-height: 1.75;
+}
+
+.copy-glass {
+  position: relative;
+  z-index: 1;
+
+  padding: 22px 28px 20px;
+
+  border-radius: 28px;
+}
+
+.copy-glass::before {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+
+  pointer-events: none;
+}
+
+.copy-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+.copy-glass--dark::before {
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 
@@ -2267,6 +2303,10 @@ img {
 
   .section-heading h2 {
     font-size: clamp(40px, 11vw, 58px);
+  }
+
+  .copy-glass {
+    padding: 16px 16px 14px;
   }
 
 
