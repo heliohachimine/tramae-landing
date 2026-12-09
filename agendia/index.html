@@ -661,15 +661,83 @@
         </h2>
 
         <p>
-          Quem opera a própria agenda segue da conta à configuração,
-          ao primeiro horário e à assinatura. Redes passam por
-          conversa, demonstração e proposta.
+          Deixe o nome da casa, o WhatsApp e o que trava a agenda hoje.
+          A TRAMAE abre o acesso para testar e indica o plano da operação.
         </p>
 
-        <a href="mailto:contato@tramae.com.br" class="button button--light">
-          Falar com a TRAMAE
-          <span>→</span>
-        </a>
+        <form class="lead-form" id="lead-form" novalidate>
+          <div class="lead-form__live">
+            <label class="lead-field">
+              <span>Nome do estabelecimento</span>
+              <input name="entry.1272985835" type="text" autocomplete="organization" required />
+            </label>
+
+            <label class="lead-field">
+              <span>WhatsApp</span>
+              <input name="entry.1741272618" type="tel" inputmode="tel" autocomplete="tel" required />
+            </label>
+
+            <label class="lead-field">
+              <span>E-mail</span>
+              <input name="entry.2046910401" type="email" autocomplete="email" required />
+            </label>
+
+            <fieldset>
+              <legend>Segmento</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="entry.9756991" value="Salão de beleza" required /><span>Salão de beleza</span></label>
+                <label class="choice"><input type="radio" name="entry.9756991" value="Barbearia" /><span>Barbearia</span></label>
+                <label class="choice"><input type="radio" name="entry.9756991" value="Manicure e pedicure" /><span>Manicure e pedicure</span></label>
+                <label class="choice"><input type="radio" name="entry.9756991" value="Tranças e penteados" /><span>Tranças e penteados</span></label>
+                <label class="choice"><input type="radio" name="entry.9756991" value="Estúdio de tatuagem e piercing" /><span>Estúdio de tatuagem e piercing</span></label>
+                <label class="choice"><input type="radio" name="entry.9756991" value="Clínica de estética" /><span>Clínica de estética</span></label>
+                <label class="choice"><input type="radio" name="entry.9756991" value="Clínica de saúde" /><span>Clínica de saúde</span></label>
+                <label class="choice"><input type="radio" name="entry.9756991" value="Massoterapia" /><span>Massoterapia</span></label>
+                <label class="choice"><input type="radio" name="entry.9756991" value="Personal trainer / Estúdio fitness" /><span>Personal trainer / Estúdio fitness</span></label>
+                <label class="choice"><input type="radio" name="entry.9756991" value="__other_option__" /><span>Outro</span></label>
+              </div>
+              <label class="lead-field lead-other" data-other-for="entry.9756991" hidden>
+                <span>Qual segmento?</span>
+                <input name="entry.9756991.other_option_response" type="text" disabled />
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Principal dificuldade</legend>
+              <div class="lead-checks">
+                <label class="lead-check"><input type="checkbox" name="entry.1494493223" value="Organizar os agendamentos e evitar conflitos de horários." /><span>Organizar os agendamentos e evitar conflitos de horários.</span></label>
+                <label class="lead-check"><input type="checkbox" name="entry.1494493223" value="Reduzir faltas e cancelamentos de clientes." /><span>Reduzir faltas e cancelamentos de clientes.</span></label>
+                <label class="lead-check"><input type="checkbox" name="entry.1494493223" value="Controlar a agenda de vários profissionais." /><span>Controlar a agenda de vários profissionais.</span></label>
+                <label class="lead-check"><input type="checkbox" name="entry.1494493223" value="Ter dificuldade para organizar horários e disponibilidade." /><span>Ter dificuldade para organizar horários e disponibilidade.</span></label>
+                <label class="lead-check"><input type="checkbox" name="entry.1494493223" value="Controlar os horários, serviços e informações dos clientes." /><span>Controlar os horários, serviços e informações dos clientes.</span></label>
+                <label class="lead-check"><input type="checkbox" name="entry.1494493223" value="Não ter uma visão clara dos agendamentos e da rotina do negócio." /><span>Não ter uma visão clara dos agendamentos e da rotina do negócio.</span></label>
+                <label class="lead-check"><input type="checkbox" name="entry.1494493223" value="Ainda não utilizo nenhuma ferramenta para gerenciar agendamentos." /><span>Ainda não utilizo nenhuma ferramenta para gerenciar agendamentos.</span></label>
+                <label class="lead-check"><input type="checkbox" name="entry.1494493223" value="__other_option__" /><span>Outro</span></label>
+              </div>
+              <label class="lead-field lead-other" data-other-for="entry.1494493223" hidden>
+                <span>Outra dificuldade</span>
+                <input name="entry.1494493223.other_option_response" type="text" disabled />
+              </label>
+            </fieldset>
+
+            <p class="form-error" id="lead-error" role="alert" hidden></p>
+
+            <button class="button button--light" type="submit">
+              Quero testar
+              <span>→</span>
+            </button>
+          </div>
+
+          <div class="lead-form__done" id="lead-done" hidden tabindex="-1">
+            <p class="booking-result__kicker">Inscrição recebida</p>
+            <p>A TRAMAE entra em contato para abrir o acesso.</p>
+          </div>
+        </form>
+
+        <p class="cta__fallback">
+          Prefere escrever direto?
+          <a href="mailto:contato@tramae.com.br">contato@tramae.com.br</a>
+        </p>
 
       </div>
 
@@ -1045,6 +1113,123 @@
         error.hidden = true;
         result.hidden = true;
         live.hidden = false;
+      });
+    })();
+
+    (function () {
+      const form = document.querySelector("#lead-form");
+      const live = form && form.querySelector(".lead-form__live");
+      const done = document.querySelector("#lead-done");
+      const error = document.querySelector("#lead-error");
+      const endpoint = "https://docs.google.com/forms/d/e/1FAIpQLScGUgtVqYZaNfWfGrDi2MyESgT3ZwreEs8VAQNzoCGQ3Q24mQ/formResponse";
+
+      if (!form || !live || !done || !error) {
+        return;
+      }
+
+      const otherWrap = (name) => form.querySelector('[data-other-for="' + name + '"]');
+
+      const syncOther = (name) => {
+        const wrap = otherWrap(name);
+        const input = wrap && wrap.querySelector("input");
+        const picked = form.querySelector('input[name="' + name + '"][value="__other_option__"]');
+
+        if (!wrap || !input || !picked) {
+          return;
+        }
+
+        const on = picked.checked;
+        wrap.hidden = !on;
+        input.disabled = !on;
+        input.required = on;
+
+        if (!on) {
+          input.value = "";
+        }
+      };
+
+      form.addEventListener("change", (event) => {
+        const name = event.target && event.target.name;
+        if (name === "entry.9756991" || name === "entry.1494493223") {
+          syncOther(name);
+        }
+        error.hidden = true;
+      });
+
+      const fail = (message) => {
+        error.textContent = message;
+        error.hidden = false;
+      };
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        error.hidden = true;
+
+        const nome = form.querySelector('[name="entry.1272985835"]');
+        const whats = form.querySelector('[name="entry.1741272618"]');
+        const email = form.querySelector('[name="entry.2046910401"]');
+        const segmento = form.querySelector('input[name="entry.9756991"]:checked');
+        const dificuldades = form.querySelectorAll('input[name="entry.1494493223"]:checked');
+
+        if (!nome.value.trim() || !whats.value.trim() || !email.value.trim()) {
+          fail("Preencha nome, WhatsApp e e-mail.");
+          return;
+        }
+
+        if (!email.checkValidity()) {
+          fail("Informe um e-mail válido.");
+          return;
+        }
+
+        if (!segmento) {
+          fail("Escolha o segmento.");
+          return;
+        }
+
+        if (!dificuldades.length) {
+          fail("Marque ao menos uma dificuldade.");
+          return;
+        }
+
+        if (segmento.value === "__other_option__") {
+          const outro = form.querySelector('[name="entry.9756991.other_option_response"]');
+          if (!outro.value.trim()) {
+            fail("Escreva o segmento.");
+            return;
+          }
+        }
+
+        const outraDificuldade = form.querySelector('input[name="entry.1494493223"][value="__other_option__"]');
+        if (outraDificuldade && outraDificuldade.checked) {
+          const outro = form.querySelector('[name="entry.1494493223.other_option_response"]');
+          if (!outro.value.trim()) {
+            fail("Escreva a outra dificuldade.");
+            return;
+          }
+        }
+
+        const button = form.querySelector('[type="submit"]');
+        button.disabled = true;
+
+        const body = new URLSearchParams(new FormData(form));
+        body.set("fvv", "1");
+        body.set("pageHistory", "0");
+
+        try {
+          await fetch(endpoint, {
+            method: "POST",
+            mode: "no-cors",
+            body
+          });
+        } catch (err) {
+          button.disabled = false;
+          fail("Não foi possível enviar. Escreva para contato@tramae.com.br.");
+          return;
+        }
+
+        live.hidden = true;
+        done.hidden = false;
+        done.focus();
       });
     })();
   </script>
